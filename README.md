@@ -65,7 +65,7 @@ python desktop_work_buddy.py
 ```
 
 或用静默方式启动（不弹黑窗）：双击 `start.vbs`。
-> start.vbs 默认依赖 `pythonw` 在 PATH 里；如果没配 PATH，右键编辑 start.vbs，把 `py = "pythonw.exe"` 改成完整路径（如 `C:\Users\你\AppData\Local\Programs\Python\Python312\pythonw.exe`）。
+> start.vbs 默认依赖 `pythonw` 在 PATH 里；如果没配 PATH，可设置环境变量 `PYTHONW_EXE` 指向 `pythonw.exe` 完整路径（如 `C:\Users\你\AppData\Local\Programs\Python\Python312\pythonw.exe`），或右键编辑 start.vbs 修改 `py` 默认值。启动失败（找不到脚本或 pythonw）会写入同目录 `pet-start.log`，方便排查开机自启静默退出。
 
 ## 接入你的脚本 / bot（核心玩法）
 
@@ -105,7 +105,7 @@ set BUDDY_NOTIFY_FILES=D:\bots\.buddy_notify;E:\tmp\.buddy_notify
 | 文件 | 作用 |
 |------|------|
 | `desktop_work_buddy.py` | 宠物本体，单文件即全部功能 |
-| `start.vbs` | Windows 静默启动器（pythonw，无黑窗） |
+| `start.vbs` | Windows 静默启动器（pythonw，无黑窗，失败写 `pet-start.log`） |
 | `_pet_snap.py` | 开发辅助：PrintWindow 截取宠物窗口验证渲染 |
 | `_screen_snap.py` / `_screen_snap_aware.py` | 开发辅助：全屏截图，验证烟花全屏层实际效果 |
 | `.gitignore` | 忽略运行时文件（通知文件、位置存档、缓存） |
